@@ -20,8 +20,6 @@ The skill defaults to discussion until you request or clearly confirm readiness 
 
 ## Compatibility
 
-Previously named `codex-plan-workflow`. If you installed the old skill, replace that installed copy with `agent-plan-workflow` and update explicit invocations or agent guidance to use the new name. No alias is provided.
-
 Follows the host agent's native mode restrictions and required plan format. In Codex Plan mode, finalized plans use `<proposed_plan>`; other agents use their required format or plain Markdown. Without a native planning mode, discussion and plan creation stay non-mutating. Other-agent behavior has not been runtime-tested.
 
 See [SKILL.md](SKILL.md) for the full instructions.
