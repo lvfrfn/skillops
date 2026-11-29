@@ -43,7 +43,7 @@ Classify each delegated assessment by the context actually available:
 | Outcome | Condition |
 | --- | --- |
 | Independent | Reviewer context excludes prior verdicts and conclusions about the behavior being assessed, except the original defect finding and expected behavior supplied for correction verification. |
-| Context-limited | Prior verdicts or conclusions may be present, or their exclusion cannot be established. |
+| Context-limited | Prior verdicts or conclusions beyond the permitted correction-verification context may be present, or their exclusion cannot be established. |
 | Not performed | No usable delegated assessment was obtained. |
 
 Shared requirements, accepted constraints, and architectural evidence are legitimate inputs. A context-limited assessment may provide useful evidence, but must not satisfy an explicit requirement for context-independent verification. Disclose the limitation and leave that requirement unverified.
