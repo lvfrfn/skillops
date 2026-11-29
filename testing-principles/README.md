@@ -22,6 +22,6 @@ Expect decisions based on behavior and relevant failure modes. Existing tests ma
 
 The agent needs access to the relevant code, contracts, and existing checks. Execution depends on the tooling and permissions available in the host environment; the skill requires no particular integration and installs none.
 
-Applicable language, framework, or technology skills take precedence over conflicting general guidance, within the host's instruction hierarchy. The skill follows governing project requirements and leaves the development workflow, including TDD, to those requirements or the user's instructions. Compatibility outside Codex has not been runtime-tested.
+The skill requires no other skills. It follows explicit user instructions and governing project requirements, including the development workflow and TDD. Language and technology conventions guide testing mechanics; conflicts with meaningful verification must be reported. Compatibility outside Codex has not been runtime-tested.
 
 See [SKILL.md](SKILL.md) for the instructions and [examples and sources](references/examples-and-sources.md) for contrasting cases and research conclusions.

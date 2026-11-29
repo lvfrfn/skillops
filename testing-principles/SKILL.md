@@ -1,17 +1,17 @@
 ---
 name: testing-principles
-description: Apply language-neutral testing principles when deciding what to test, writing or changing tests, or reviewing tests for meaningful verification. Use to identify behavioral gaps, ineffective assertions, unnecessary mocking, and tests added solely for metrics. Defer to applicable language, framework, or technology skills where their guidance conflicts.
+description: Apply language-neutral testing principles when deciding what to test, writing or changing tests, or reviewing tests for meaningful verification. Use to identify behavioral gaps, ineffective assertions, unnecessary mocking, and tests added solely for metrics.
 ---
 
 # Testing principles
 
 Coverage and test count are not objectives. Every test must detect a plausible defect or verify a meaningful contract.
 
-## Applicability and precedence
+## Applicability and requirements
 
-Inspect the relevant requirements, implementation, existing tests, and project checks before choosing tests. Use available specialized skills when they apply to the language, framework, or technology being tested. Their conflicting guidance takes precedence over this general skill, within the host's instruction hierarchy; compatible principles still apply.
+Inspect the relevant requirements, implementation, existing tests, and project checks before choosing tests. Identify the behavior requiring verification before creating test cases, scaffolding, fixtures, mocks, or test infrastructure. Language, framework, and technology conventions guide testing mechanics; each test still needs meaningful verification.
 
-Follow explicit user instructions and governing project requirements. This skill prescribes no test framework, test-suite proportions, or TDD workflow. Apply it within the authorized task; a test review does not authorize edits, deletion, publication, or a whole-suite audit.
+Follow explicit user instructions and governing project requirements. When they conflict with meaningful verification, report the conflict rather than silently weakening requirements or generating ineffective tests. This skill prescribes no test framework, test-suite proportions, or TDD workflow. Apply it within the authorized task; a test review does not authorize edits, deletion, publication, or a whole-suite audit.
 
 Read [examples and sources](references/examples-and-sources.md) when a testing decision needs a contrasting example or its supporting rationale. The principles below are sufficient for ordinary use without fetching external material.
 
@@ -52,7 +52,7 @@ Keep the logic being verified real. Use doubles to control expensive, external, 
 
 Keep production changes for testability proportional to the verification enabled and within the authorized scope. Do not expand APIs, expose private details, add redundant validation, or introduce wrappers or factories solely to accommodate unnecessary tests or mocks. Consider existing seams, real lightweight components, or a different boundary first. Verification value can justify a targeted testability improvement, such as controlling time or external I/O.
 
-Retest behavior guaranteed by a dependency only for a concrete configuration, integration, compatibility, or regression concern. Verify application-owned constraints, dependency configuration, transformations, output handling, and failure propagation. A dependency's guarantee does not establish that your code invokes it correctly or preserves its result.
+Establish which component owns the behavior being tested. Verify uncertain dependency guarantees against the applicable version and contract. Retest behavior guaranteed by a dependency only for a concrete configuration, integration, compatibility, or regression concern. Verify application-owned constraints, dependency configuration, transformations, output handling, and failure propagation. A dependency's guarantee does not establish that your code invokes it correctly or preserves its result.
 
 ## Trustworthy execution and maintainability
 
@@ -70,7 +70,7 @@ Use an isolated mutation or other failure demonstration when uncertainty or risk
 
 Run relevant checks and required project checks through the existing tooling. Confirm that intended tests were discovered and executed rather than skipped. Do not invent coverage thresholds or test-count targets. When interpreting coverage, establish what it measures, its included code, exclusions, and collection method. Covered code can still have ineffective tests; inspect the pass/fail conditions.
 
-Do not weaken existing quality gates to bypass failures. Lowering thresholds, adding exclusions, skipping tests, or removing assertions merely to obtain a passing result hides the failure. Investigate its cause and report blockers or unrelated failures. Legitimate changes to obsolete tests or requirements need evidence of the intended contract change and appropriate authorization.
+Do not generate ineffective tests, introduce unnecessary production code, or weaken existing quality gates to obtain a passing result. Lowering thresholds, adding exclusions, skipping tests, or removing assertions merely to satisfy coverage or other numerical targets hides the failure. Investigate its cause and report blockers or unrelated failures. If meaningful verification cannot satisfy an established gate, report the conflict. Legitimate changes to obsolete tests or requirements need evidence of the intended contract change and appropriate authorization.
 
 ## Review and reporting
 

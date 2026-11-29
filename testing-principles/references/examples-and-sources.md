@@ -121,6 +121,7 @@ Exposing private calculation methods or adding wrappers around every collaborato
 | A serializer implements a wire format. | Reject every exact-text assertion as brittle. | Compare emitted bytes with independently reviewed protocol fixtures. |
 | A JSON library owns syntax validation. | Reproduce its general parser test suite. | Verify the application's invalid-input response and absence of unintended writes. |
 | A schema library enforces a configured lower bound. | Assume the library's tests prove the configured application rule. | Verify the application accepts and rejects the appropriate boundary inputs. |
+| A dependency's result contract is uncertain. | Assume non-null results or invent a null-handling requirement solely for a generated test. | Establish the applicable version's contract before selecting application-owned handling or integration checks. |
 | A service transforms a request before forwarding it. | Stub the dependency and assert only its configured success result. | Compare the emitted request with independently established expected fields through the real transformation. |
 | A private helper is renamed without changing behavior. | Add a test solely because the diff changes code. | Run existing behavioral tests that already protect its consumers. |
 | Existing time control supports the scenario. | Add an interface around every collaborator to enable mocks. | Use the existing clock seam and keep relevant collaborators real. |
@@ -131,6 +132,8 @@ Exposing private calculation methods or adding wrappers around every collaborato
 A test may execute a calculation and assert only that the result exists. The calculation can count as covered while returning an incorrect amount. Adding more inputs with the same weak assertion increases test count without necessarily improving verification.
 
 Check the expected amount or another meaningful contract using independently established expectations. Interpret any accompanying coverage result according to the tool's measurement, collection scope, and exclusions.
+
+Suppose supported contracts and plausible failure modes have meaningful verification, but a required coverage target remains unmet. Adding assertions that only increase measured execution provides no additional protection. Report the conflict; any change to the requirement needs evidence and appropriate authorization.
 
 A useful report identifies the protected behavior and its limits, for example:
 
@@ -145,13 +148,13 @@ Use that wording only when those observations were actually obtained. Missing pr
 
 ## Public skill comparison
 
-The source used the following public skills and their installation listings. The listings establish their public use; installation counts do not establish the correctness of their instructions.
+These public skills and installation listings are research sources, with no installation or invocation requirement. Installation counts do not establish the correctness of their instructions.
 
 | Source | Transferable guidance | Boundary for this skill |
 | --- | --- | --- |
-| [Superpowers TDD](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md), [installation listing](https://www.skills.sh/obra/superpowers/test-driven-development) | Confirm that a failure concerns the intended behavior, then verify success. Its [test-writing reference](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/writing-good-tests.md) also discusses independent expectations and naming the defect a test catches. | Adopt failure evidence proportionately. Leave mandatory TDD and per-function testing requirements to applicable project or specialized guidance. |
-| [Anthropic webapp-testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md), [installation listing](https://www.skills.sh/anthropics/skills/webapp-testing) | Inspect rendered application state before choosing interactions and selectors. | Generalize to observing actual interfaces. Leave browser APIs, waiting strategies, and server helpers to specialized guidance. |
-| [wshobson JavaScript testing patterns](https://github.com/wshobson/agents/blob/main/plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md), [installation listing](https://www.skills.sh/wshobson/agents/javascript-testing-patterns) | Organize scenarios clearly, verify error handling, and clean up state. | Leave language-specific tooling to specialized skills. Do not turn example coverage targets or mocking patterns into universal requirements. |
+| [Superpowers TDD](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md), [installation listing](https://www.skills.sh/obra/superpowers/test-driven-development) | Confirm that a failure concerns the intended behavior, then verify success. Its [test-writing reference](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/writing-good-tests.md) also discusses independent expectations and naming the defect a test catches. | Adopt failure evidence proportionately. Explicit requirements determine the testing workflow; per-function test counts do not establish necessity. |
+| [Anthropic webapp-testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md), [installation listing](https://www.skills.sh/anthropics/skills/webapp-testing) | Inspect rendered application state before choosing interactions and selectors. | Generalize to observing actual interfaces. Browser APIs, waiting strategies, and server helpers are outside this language-neutral skill. |
+| [wshobson JavaScript testing patterns](https://github.com/wshobson/agents/blob/main/plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md), [installation listing](https://www.skills.sh/wshobson/agents/javascript-testing-patterns) | Organize scenarios clearly, verify error handling, and clean up state. | Language-specific tooling is outside this skill's scope. Do not turn example coverage targets or mocking patterns into universal requirements. |
 
 ## Primary testing guidelines
 
