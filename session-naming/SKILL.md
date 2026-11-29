@@ -18,11 +18,12 @@ This skill requires no runtime download, installation, update, or execution of r
 - Lead with the concrete topic or symptom, not a generic action such as "Review changes" or "Implement approved plan".
 - Add exact repository, cluster, component, module, or service names only when they help identify the work. Working directory alone does not establish the subject.
 - Include an accurate intent, such as investigate, review, design, or implement. Do not imply a verified fix or successful outcome without evidence.
-- Preserve useful search terms: MR/issue numbers, error strings, and relevant versions. Do not invent abbreviations or identifiers.
+- Preserve useful nonsensitive search terms: MR/issue numbers, error strings, and relevant versions. Do not invent abbreviations or identifiers.
+- Never include credentials, tokens, secrets, or sensitive configuration or log values in a title. Omit sensitive values from otherwise useful identifiers and error strings; retain nonsensitive context that identifies the work.
 - Resolve generic prompts using available task context first, including referenced plans or MR context. Consult remote context only within the authorized task. If the subject remains unknown, defer naming rather than inventing details.
 - Aim for 6–12 words, but preserve distinguishing information over the word count. Avoid keyword stuffing.
 - Check whether the title could describe ten unrelated sessions. If so, add an actual scope or subtask. Do not force global uniqueness or add arbitrary suffixes.
-- Preserve titles explicitly chosen by the user. A displayed title alone does not prove user authorship.
+- Preserve titles explicitly chosen by the user, subject to the confidentiality requirements above. If a requested title contains sensitive values, do not apply it verbatim; propose a sanitized alternative. A displayed title alone does not prove user authorship.
 
 Prefer a natural title with topic first, useful scope next, and intent. Omit fields that add no information; punctuation is flexible.
 

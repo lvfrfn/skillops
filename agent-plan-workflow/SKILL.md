@@ -64,7 +64,7 @@ For infrastructure, specify relevant resources, ownership boundaries, configurat
 
 ### Verification and blocking conditions
 
-Separate checks already performed (and their evidence or limits) from checks the executor must run. Prefer existing checks and direct observation. **A completion check does not imply creating a new automated test.** Add tests only for meaningful behavior, contracts, regressions, or failure conditions; do not create tests for constants, static assignments, or behavior already guaranteed by an underlying library merely to fill the plan.
+Separate checks already performed (and their evidence or limits) from checks the executor must run. Prefer existing checks and direct observation. **A completion check does not imply creating a new automated test.** Add tests only for meaningful behavior, contracts, regressions, or failure conditions. Contractual constants and dependency integration can deserve tests when changes could break a supported contract. Reject tests that merely mirror incidental constants or static assignments, recheck library guarantees without testing their integration, or add no meaningful protection.
 
 Identify material blockers: missing authorization, unavailable required input, contradictions with observed facts, or failures that prevent the agreed outcome. The executor should stop **affected dependent work** and report such blockers rather than silently redesigning the solution. Routine implementation issues may be resolved within the agreed approach; unrelated failures should be reported without automatically blocking independent work.
 

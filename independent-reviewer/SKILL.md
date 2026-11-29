@@ -36,12 +36,14 @@ Identify a stable artifact snapshot, including relevant uncommitted contents. A 
 
 Use fresh, bounded reviewer context where supported. Exclude the primary agent's verdict, confidence assessment, other reviewers' conclusions, and inherited history that reveals those conclusions during the initial assessment. Supply necessary architectural rationale as evidence to challenge.
 
+Correction verification may include the original defect finding and expected behavior, as described below. Exclude prior verdicts that the correction succeeded. A new revision does not make prior verdicts about unchanged behavior irrelevant to independence.
+
 Classify each delegated assessment by the context actually available:
 
 | Outcome | Condition |
 | --- | --- |
-| Independent | Reviewer context excludes prior verdicts and conclusions about the behavior being assessed. |
-| Context-limited | Prior verdicts or conclusions may be present, or their exclusion cannot be established. |
+| Independent | Reviewer context excludes prior verdicts and conclusions about the behavior being assessed, except the original defect finding and expected behavior supplied for correction verification. |
+| Context-limited | Prior verdicts or conclusions beyond the permitted correction-verification context may be present, or their exclusion cannot be established. |
 | Not performed | No usable delegated assessment was obtained. |
 
 Shared requirements, accepted constraints, and architectural evidence are legitimate inputs. A context-limited assessment may provide useful evidence, but must not satisfy an explicit requirement for context-independent verification. Disclose the limitation and leave that requirement unverified.
@@ -62,6 +64,8 @@ Reviewers must inspect the actual artifact and applicable evidence before formin
 - For change reviews, establish whether a defect was introduced, worsened, or made reachable by the reviewed change.
 
 Attempt to disprove consequential conclusions, including the reviewer's own initial interpretation. Separate demonstrated defects from supported risks and unavailable evidence. Do not manufacture criticism, invent triggering conditions, or require a minimum finding count.
+
+Each reviewer summarizes the snapshot actually inspected, completed scope, evidence examined, checks performed, and material exclusions or unverified areas, including when no actionable findings exist. An empty findings list alone does not establish completed coverage.
 
 Each finding identifies its category, affected location or claim, reviewed snapshot, evidence, expected behavior, and consequence. Include triggering conditions where relevant, impact-based priority, and the smallest suitable correction. Distinguish required corrections from optional improvements.
 
@@ -103,6 +107,8 @@ When evidence, authorization, or a user decision is unavailable, stop affected d
 
 ## Reporting
 
-Report material findings in priority order, their reconciled status, the exact reviewed snapshots, assessment outcomes, completed coverage, and checks actually performed. Disclose whether read-only enforcement was runtime-enforced or instruction-based. State unresolved defects, consequential disagreements, verification gaps, and required user decisions. Distinguish completed review from an ending limited by unavailable evidence, authorization, or independent execution.
+Keep final reporting proportional to the task. Summarize material findings in priority order, their reconciled status, the reviewed snapshots, assessment outcomes, completed coverage, and checks actually performed. Combine routine details when they do not affect the conclusion.
+
+Always disclose consequential independence, coverage, execution, and permission limitations, including whether read-only enforcement was runtime-enforced or instruction-based. State unresolved defects, consequential disagreements, verification gaps, and required user decisions. Distinguish completed review from an ending limited by unavailable evidence, authorization, or independent execution.
 
 Keep complete reviewer transcripts, routine orchestration details, and resolved internal disagreements out of the final response unless requested. The final conclusion remains the primary agent's responsibility.
