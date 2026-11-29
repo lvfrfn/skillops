@@ -20,8 +20,8 @@ Expect reconciled findings tied to the reviewed artifacts, with evidence and exp
 
 ## Requirements and boundaries
 
-The host needs native delegation capabilities, access to the target artifacts, and enough context separation for independent initial assessments. If delegation is unavailable, the agent reports that independent review was not performed. Limitations in context separation must be disclosed.
+The host needs native delegation capabilities, access to the target artifacts, and enough context separation for independent initial assessments. If delegation is unavailable, the agent reports that independent review was not performed. Report each assessment as independent, context-limited, or not performed. Context-limited evidence cannot satisfy an explicit requirement for context-independent verification. Failed or partial reviewer execution leaves uncovered areas unverified.
 
-Reviewers remain read-only. Corrections by the primary agent require authorization covering that work; the review request alone grants none. The instructions are runtime-neutral; runtime behavior has not been verified.
+Reviewers must remain read-only. Instructions alone do not establish runtime isolation; use existing native restrictions where available and disclose instruction-based enforcement otherwise. Verify artifact integrity before accepting results, without treating unchanged files as proof of no external writes. Corrections by the primary agent require authorization covering that work; the review request alone grants none. The instructions are runtime-neutral; runtime behavior has not been verified.
 
 See [SKILL.md](SKILL.md) for the full instructions.
