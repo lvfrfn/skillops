@@ -1,6 +1,6 @@
 # skillops
 
-A personal collection of agent skills for technical planning, testing principles, code review, and searchable session names. The skills contain reusable instructions in `SKILL.md`; each folder's README explains when and how to use them.
+A personal collection of agent skills for technical planning, testing principles, engineering review, and searchable session names. The skills contain reusable instructions in `SKILL.md`; each folder's README explains when and how to use them.
 
 Codex is the primary target. Other agents may use the instructions if they support loading `SKILL.md` files and provide the capabilities required by the skill. Installation paths and invocation syntax depend on the agent; compatibility with other agents has not been runtime-tested.
 
@@ -9,7 +9,8 @@ Codex is the primary target. Other agents may use the instructions if they suppo
 | Skill | Purpose |
 | --- | --- |
 | [agent-plan-workflow](agent-plan-workflow/README.md) | Discuss technical decisions before producing an implementation handoff. |
-| [review-process](review-process/README.md) | Review PRs and MRs with evidence, actionable findings, and explicit verification limits. |
+| [review-process](review-process/README.md) | Review engineering artifacts and PR/MR changes with evidence and explicit verification limits. |
+| [independent-reviewer](independent-reviewer/README.md) | Delegate independent reviews, reconcile findings, and verify authorized corrections. |
 | [session-naming](session-naming/README.md) | Give the current session a searchable title based on its actual topic and intent. |
 | [testing-principles](testing-principles/README.md) | Select, write, and review tests that detect plausible defects or verify meaningful contracts. |
 
